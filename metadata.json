@@ -1,0 +1,10 @@
+{
+  "name": "Remix Remix Remix MKoc Kadran Auto",
+  "description": "Android Auto uyumlu geniş ekran ve HUD destekli dijital GPS hız kadranı ve yol bilgisayarı.",
+  "requestFramePermissions": [
+    "geolocation"
+  ],
+  "majorCapabilities": [
+    "MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"
+  ]
+}

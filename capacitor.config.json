@@ -1,0 +1,13 @@
+{
+  "appId": "com.mkoc.kadranauto",
+  "appName": "Kadran Auto",
+  "webDir": "dist",
+  "backgroundColor": "#060709",
+  "server": {
+    "androidScheme": "https"
+  },
+  "android": {
+    "backgroundColor": "#060709",
+    "allowMixedContent": false
+  }
+}
