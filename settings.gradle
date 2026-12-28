@@ -1,0 +1,45 @@
+rootProject.name = 'Kadran Auto'
+
+include ':app'
+include ':capacitor-cordova-android-plugins'
+project(':capacitor-cordova-android-plugins').projectDir = new File(settingsDir, 'capacitor-cordova-android-plugins').canonicalFile
+
+def capacitorSettingsFile = new File(settingsDir, 'capacitor.settings.gradle')
+if (capacitorSettingsFile.isFile()) {
+    apply from: capacitorSettingsFile
+}
+
+// Windows 10/11 & Android Studio safe resolution for Capacitor 8.7.2 modules.
+// Anchors all projectDir paths to settingsDir (never JVM user.dir) and falls back to the
+// exact bundled copies under android/capacitor-modules/ when node_modules is absent or moved.
+def resolveCapacitorModule = { String projectName, String nodeRelativePath, String fallbackRelativePath ->
+    if (findProject(projectName) == null) {
+        include projectName
+    }
+    def nodeDir = new File(settingsDir, nodeRelativePath).canonicalFile
+    def fallbackDir = new File(settingsDir, fallbackRelativePath).canonicalFile
+    def resolvedDir = new File(nodeDir, 'build.gradle').isFile() ? nodeDir : fallbackDir
+
+    if (!new File(resolvedDir, 'build.gradle').isFile()) {
+        throw new GradleException(
+            "Capacitor module ${projectName} could not be resolved.\n" +
+            "Checked:\n" +
+            "  1) ${nodeDir}\n" +
+            "  2) ${fallbackDir}\n" +
+            "Extract the full ZIP (including node_modules/@capacitor) or run 'npm install && npx cap sync android'."
+        )
+    }
+    project(projectName).projectDir = resolvedDir
+}
+
+resolveCapacitorModule(
+    ':capacitor-android',
+    '../node_modules/@capacitor/android/capacitor',
+    'capacitor-modules/capacitor-android'
+)
+
+resolveCapacitorModule(
+    ':capacitor-geolocation',
+    '../node_modules/@capacitor/geolocation/android',
+    'capacitor-modules/capacitor-geolocation'
+)
