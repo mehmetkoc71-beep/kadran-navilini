@@ -1,0 +1,507 @@
+@import "tailwindcss";
+@custom-variant dark (&:where(.dark, .dark *));
+@custom-variant landscape-md (@media (orientation: landscape) and (max-width: 1023px));
+@custom-variant landscape-lg (@media (orientation: landscape) and (min-width: 1024px));
+@custom-variant landscape-car (@media (orientation: landscape) and (min-width: 900px) and (max-height: 640px));
+@custom-variant landscape-sm (@media (orientation: landscape) and (max-height: 540px));
+
+@theme {
+  --font-display: "Outfit", system-ui, sans-serif;
+  --font-mono: "JetBrains Mono", ui-monospace, SFMono-Regular, monospace;
+}
+
+@layer base {
+  html {
+    font-family: var(--font-display);
+    overscroll-behavior: none;
+    -webkit-tap-highlight-color: transparent;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+    text-rendering: geometricPrecision;
+  }
+
+  body {
+    margin: 0;
+    padding: 0;
+    min-height: 100vh;
+    min-height: 100dvh;
+    overflow-x: hidden;
+  }
+}
+
+.dark .app-surface[data-dark-bg='oled'] {
+  background-color: #060709;
+  background-image: none;
+}
+
+.dark .app-surface[data-dark-bg='midnight'] {
+  background-color: #050b18;
+  background-image:
+    radial-gradient(92% 72% at 50% 38%, rgba(28, 68, 138, 0.56) 0%, rgba(10, 24, 52, 0.85) 56%, #040812 100%);
+}
+
+.dark .app-surface[data-dark-bg='carbon'] {
+  background-color: #0c1016;
+  background-image:
+    radial-gradient(75% 65% at 50% 42%, rgba(51, 65, 85, 0.24) 0%, rgba(10, 14, 22, 0.45) 70%, rgba(4, 6, 10, 0.72) 100%),
+    linear-gradient(45deg, rgba(255, 255, 255, 0.035) 25%, transparent 25%),
+    linear-gradient(-45deg, rgba(255, 255, 255, 0.035) 25%, transparent 25%),
+    linear-gradient(45deg, transparent 75%, rgba(255, 255, 255, 0.025) 75%),
+    linear-gradient(-45deg, transparent 75%, rgba(255, 255, 255, 0.025) 75%);
+  background-size: 100% 100%, 14px 14px, 14px 14px, 14px 14px, 14px 14px;
+  background-position: 0 0, 0 0, 0 7px, 7px -7px, -7px 0;
+}
+
+.dark .app-surface[data-dark-bg='slate'] {
+  background-color: #10151d;
+  background-image:
+    radial-gradient(88% 70% at 50% 32%, rgba(71, 85, 105, 0.58) 0%, rgba(23, 31, 43, 0.92) 58%, #0b0f16 100%);
+}
+
+.dark .app-surface[data-dark-bg='emerald'] {
+  background-color: #04100d;
+  background-image:
+    radial-gradient(88% 72% at 50% 38%, rgba(16, 92, 72, 0.52) 0%, rgba(6, 30, 24, 0.88) 58%, #030a08 100%);
+}
+
+.dark .app-surface[data-dark-bg='crimson'] {
+  background-color: #100507;
+  background-image:
+    radial-gradient(88% 72% at 50% 38%, rgba(124, 24, 44, 0.52) 0%, rgba(34, 8, 14, 0.88) 58%, #090304 100%);
+}
+
+.dark .app-surface[data-dark-bg='amber'] {
+  background-color: #100904;
+  background-image:
+    radial-gradient(88% 72% at 50% 38%, rgba(132, 68, 18, 0.5) 0%, rgba(36, 18, 6, 0.88) 58%, #090502 100%);
+}
+
+.dark .app-surface[data-dark-bg='violet'] {
+  background-color: #090514;
+  background-image:
+    radial-gradient(88% 72% at 50% 38%, rgba(76, 40, 146, 0.52) 0%, rgba(22, 12, 48, 0.88) 58%, #06030d 100%);
+}
+
+.hud-mirror {
+  transform: scaleX(-1);
+}
+
+.safe-top {
+  padding-top: env(safe-area-inset-top, 0px);
+}
+
+.safe-bottom {
+  padding-bottom: env(safe-area-inset-bottom, 0px);
+}
+
+.safe-x {
+  padding-left: max(0.75rem, env(safe-area-inset-left, 0px));
+  padding-right: max(0.75rem, env(safe-area-inset-right, 0px));
+}
+
+.tabular-nums {
+  font-variant-numeric: tabular-nums;
+}
+
+.cockpit-svg {
+  shape-rendering: geometricPrecision;
+  text-rendering: geometricPrecision;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+.cockpit-svg text {
+  font-feature-settings: "tnum" 1, "lnum" 1;
+}
+
+.speed-neon-green {
+  color: #0b8f00;
+}
+
+.dark .speed-neon-green {
+  color: #46ff24;
+  text-shadow:
+    0 0 6px rgba(57, 255, 20, 0.36),
+    0 0 14px rgba(57, 255, 20, 0.16);
+}
+
+.speed-neon-green-subtle {
+  color: #0f7a00;
+}
+
+.dark .speed-neon-green-subtle {
+  color: rgba(70, 255, 36, 0.92);
+  text-shadow: 0 0 5px rgba(57, 255, 20, 0.24);
+}
+
+.gauge-3d-stage {
+  perspective: none;
+  contain: layout style;
+}
+
+.gauge-3d-plane {
+  /* Native 1:1 pixel rasterization keeps SVG ticks, text, and needles Full HD crisp without perspective blur */
+  transform: none;
+  transform-origin: 50% 50%;
+}
+
+@media (max-height: 540px) and (orientation: landscape) {
+  .gauge-3d-plane {
+    transform: none;
+  }
+}
+
+.gauge-3d-readout {
+  transform: none;
+}
+
+.gauge-3d-sign {
+  transform: none;
+}
+
+.dark .speed-neon-green-3d {
+  color: #46ff24;
+  text-shadow:
+    0 1.5px 0 rgba(0, 32, 0, 0.92),
+    0 4px 10px rgba(0, 0, 0, 0.72),
+    0 0 8px rgba(57, 255, 20, 0.42),
+    0 0 18px rgba(57, 255, 20, 0.18);
+}
+
+.speed-neon-green-3d {
+  color: #0b8f00;
+  text-shadow:
+    0 1.5px 0 rgba(255, 255, 255, 0.7),
+    0 4px 10px rgba(15, 23, 42, 0.16);
+}
+
+.dark .speed-limit-over-3d {
+  text-shadow:
+    0 1.5px 0 rgba(69, 10, 10, 0.92),
+    0 4px 10px rgba(0, 0, 0, 0.75),
+    0 0 10px rgba(239, 68, 68, 0.48);
+}
+
+.speed-limit-sign-3d {
+  box-shadow:
+    0 10px 22px rgba(0, 0, 0, 0.52),
+    0 3px 6px rgba(0, 0, 0, 0.4),
+    inset 0 2px 3px rgba(255, 255, 255, 0.85),
+    inset 0 -3px 5px rgba(15, 23, 42, 0.18);
+}
+
+.wing-3d-stage {
+  perspective: 820px;
+  perspective-origin: 50% 50%;
+  contain: layout style;
+}
+
+.wing-3d-card {
+  position: relative;
+  transform-style: preserve-3d;
+  background: linear-gradient(165deg, rgba(255, 255, 255, 0.96) 0%, rgba(241, 245, 249, 0.92) 100%);
+  border: 1px solid rgba(148, 163, 184, 0.45);
+  box-shadow:
+    0 12px 24px rgba(15, 23, 42, 0.12),
+    0 2px 6px rgba(15, 23, 42, 0.08),
+    inset 0 1px 0 rgba(255, 255, 255, 0.9);
+}
+
+.dark .wing-3d-card {
+  background:
+    radial-gradient(120% 90% at 50% 0%, rgba(51, 65, 85, 0.34) 0%, rgba(11, 16, 30, 0.96) 58%, rgba(4, 6, 12, 0.98) 100%);
+  border: 1px solid rgba(100, 116, 139, 0.42);
+  box-shadow:
+    0 16px 28px rgba(0, 0, 0, 0.72),
+    0 4px 10px rgba(0, 0, 0, 0.52),
+    inset 0 1px 0 rgba(226, 232, 240, 0.2),
+    inset 0 -10px 20px rgba(0, 0, 0, 0.45);
+}
+
+.wing-3d-left,
+.wing-3d-right {
+  transform: rotateX(5deg);
+  transform-origin: 50% 50%;
+}
+
+@media (orientation: landscape) {
+  .wing-3d-left {
+    transform: rotateY(8deg) rotateX(5deg) scale(1.02);
+    transform-origin: 88% 50%;
+  }
+
+  .wing-3d-right {
+    transform: rotateY(-8deg) rotateX(5deg) scale(1.02);
+    transform-origin: 12% 50%;
+  }
+}
+
+.dark .wing-3d-value {
+  text-shadow:
+    0 1px 0 rgba(0, 0, 0, 0.9),
+    0 3px 8px rgba(0, 0, 0, 0.65);
+}
+
+.wing-3d-well {
+  background: rgba(241, 245, 249, 0.75);
+  box-shadow:
+    inset 0 1px 3px rgba(15, 23, 42, 0.08),
+    0 1px 0 rgba(255, 255, 255, 0.8);
+}
+
+.dark .wing-3d-well {
+  background: rgba(2, 6, 17, 0.58);
+  border: 1px solid rgba(51, 65, 85, 0.42);
+  box-shadow:
+    inset 0 2px 6px rgba(0, 0, 0, 0.72),
+    0 1px 0 rgba(148, 163, 184, 0.1);
+}
+
+/* 3D Sculpted Automotive Digital Clock */
+.clock-3d-stage {
+  perspective: 760px;
+  perspective-origin: 50% 50%;
+}
+
+.clock-3d-bezel {
+  position: relative;
+  transform: rotateX(8deg);
+  transform-origin: 50% 50%;
+  transform-style: preserve-3d;
+  border-radius: 1rem;
+  background: linear-gradient(180deg, #f8fafc 0%, #e2e8f0 48%, #cbd5e1 100%);
+  border: 1px solid rgba(100, 116, 139, 0.55);
+  box-shadow:
+    0 4px 0 rgba(100, 116, 139, 0.55),
+    0 12px 22px rgba(15, 23, 42, 0.2),
+    0 2px 6px rgba(15, 23, 42, 0.12),
+    inset 0 1px 0 rgba(255, 255, 255, 0.95),
+    inset 0 -2px 4px rgba(15, 23, 42, 0.16);
+}
+
+.dark .clock-3d-bezel {
+  background: linear-gradient(180deg, #334155 0%, #162032 18%, #0a101d 55%, #050911 100%);
+  border: 1px solid rgba(148, 163, 184, 0.34);
+  box-shadow:
+    0 4px 0 #030712,
+    0 5px 0 rgba(56, 189, 248, 0.22),
+    0 16px 30px rgba(0, 0, 0, 0.82),
+    0 4px 10px rgba(0, 0, 0, 0.65),
+    inset 0 1px 0 rgba(241, 245, 249, 0.34),
+    inset 0 -2px 6px rgba(0, 0, 0, 0.9);
+}
+
+.clock-3d-well {
+  position: relative;
+  overflow: hidden;
+  border-radius: 0.72rem;
+  background: linear-gradient(180deg, #e2e8f0 0%, #f1f5f9 55%, #e2e8f0 100%);
+  border: 1px solid rgba(148, 163, 184, 0.45);
+  box-shadow:
+    inset 0 2px 6px rgba(15, 23, 42, 0.16),
+    inset 0 -1px 2px rgba(255, 255, 255, 0.85);
+}
+
+.dark .clock-3d-well {
+  background:
+    radial-gradient(110% 100% at 50% 0%, rgba(30, 58, 138, 0.28) 0%, rgba(3, 8, 22, 0.96) 62%, rgba(1, 3, 10, 0.99) 100%);
+  border: 1px solid rgba(56, 189, 248, 0.22);
+  box-shadow:
+    inset 0 4px 12px rgba(0, 0, 0, 0.9),
+    inset 0 -1px 0 rgba(125, 211, 252, 0.22),
+    0 0 14px rgba(14, 165, 233, 0.14);
+}
+
+.clock-3d-glass {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  background: linear-gradient(
+    180deg,
+    rgba(255, 255, 255, 0.32) 0%,
+    rgba(255, 255, 255, 0.08) 42%,
+    rgba(255, 255, 255, 0) 48%,
+    rgba(15, 23, 42, 0.06) 100%
+  );
+}
+
+.dark .clock-3d-glass {
+  background: linear-gradient(
+    180deg,
+    rgba(226, 232, 240, 0.14) 0%,
+    rgba(148, 163, 184, 0.05) 40%,
+    rgba(0, 0, 0, 0) 47%,
+    rgba(0, 0, 0, 0.26) 100%
+  );
+}
+
+.clock-3d-split {
+  position: absolute;
+  inset-inline: 0;
+  top: 50%;
+  height: 1px;
+  pointer-events: none;
+  background: rgba(15, 23, 42, 0.12);
+}
+
+.dark .clock-3d-split {
+  background: linear-gradient(
+    90deg,
+    rgba(2, 6, 23, 0.2) 0%,
+    rgba(2, 6, 23, 0.85) 20%,
+    rgba(2, 6, 23, 0.85) 80%,
+    rgba(2, 6, 23, 0.2) 100%
+  );
+  box-shadow: 0 1px 0 rgba(148, 163, 184, 0.08);
+}
+
+.clock-3d-tile {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 0.5rem;
+  transform: translateZ(10px);
+  background: linear-gradient(180deg, rgba(255, 255, 255, 0.72) 0%, rgba(226, 232, 240, 0.88) 100%);
+  border: 1px solid rgba(148, 163, 184, 0.35);
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.9),
+    0 2px 5px rgba(15, 23, 42, 0.12);
+}
+
+.dark .clock-3d-tile {
+  background: linear-gradient(180deg, rgba(30, 41, 59, 0.55) 0%, rgba(7, 12, 26, 0.92) 52%, rgba(2, 6, 18, 0.96) 100%);
+  border: 1px solid rgba(148, 163, 184, 0.16);
+  box-shadow:
+    inset 0 1px 0 rgba(226, 232, 240, 0.16),
+    inset 0 -2px 5px rgba(0, 0, 0, 0.78),
+    0 3px 8px rgba(0, 0, 0, 0.55);
+}
+
+.clock-3d-digit {
+  position: relative;
+  z-index: 2;
+  color: #0f172a;
+  text-shadow:
+    0 1px 0 rgba(255, 255, 255, 0.9),
+    0 2px 0 rgba(148, 163, 184, 0.7),
+    0 3px 0 rgba(100, 116, 139, 0.45),
+    0 6px 10px rgba(15, 23, 42, 0.22);
+}
+
+.dark .clock-3d-digit {
+  color: #f8fafc;
+  text-shadow:
+    0 1px 0 #94a3b8,
+    0 2px 0 #64748b,
+    0 3px 0 #334155,
+    0 4px 0 #0f172a,
+    0 7px 14px rgba(0, 0, 0, 0.92),
+    0 0 16px rgba(56, 189, 248, 0.42),
+    0 0 30px rgba(14, 165, 233, 0.18);
+}
+
+.clock-3d-colon-dot {
+  border-radius: 9999px;
+  background: #0284c7;
+  box-shadow:
+    0 1px 0 rgba(255, 255, 255, 0.75),
+    0 2px 5px rgba(2, 132, 199, 0.35);
+  animation: clock-colon-pulse 1.6s ease-in-out infinite;
+}
+
+.dark .clock-3d-colon-dot {
+  background: #7dd3fc;
+  box-shadow:
+    0 0 8px rgba(56, 189, 248, 0.85),
+    0 0 18px rgba(14, 165, 233, 0.5),
+    0 2px 4px rgba(0, 0, 0, 0.9);
+}
+
+@keyframes clock-colon-pulse {
+  0%, 100% { opacity: 1; transform: scale(1); }
+  50% { opacity: 0.42; transform: scale(0.86); }
+}
+
+.clock-3d-accent-line {
+  background: linear-gradient(
+    90deg,
+    transparent 0%,
+    rgba(2, 132, 199, 0.55) 50%,
+    transparent 100%
+  );
+}
+
+.dark .clock-3d-accent-line {
+  background: linear-gradient(
+    90deg,
+    transparent 0%,
+    rgba(56, 189, 248, 0.85) 50%,
+    transparent 100%
+  );
+  box-shadow: 0 0 8px rgba(56, 189, 248, 0.55);
+}
+
+/* Custom range slider for automotive speed limit control */
+input[type="range"].cockpit-range {
+  -webkit-appearance: none;
+  appearance: none;
+  height: 6px;
+  border-radius: 9999px;
+  outline: none;
+}
+
+input[type="range"].cockpit-range::-webkit-slider-thumb {
+  -webkit-appearance: none;
+  appearance: none;
+  width: 24px;
+  height: 24px;
+  border-radius: 9999px;
+  background: currentColor;
+  cursor: pointer;
+  border: 3px solid #0b0e14;
+  box-shadow: 0 1px 4px rgba(0, 0, 0, 0.45);
+}
+
+input[type="range"].cockpit-range::-moz-range-thumb {
+  width: 24px;
+  height: 24px;
+  border-radius: 9999px;
+  background: currentColor;
+  cursor: pointer;
+  border: 3px solid #0b0e14;
+  box-shadow: 0 1px 4px rgba(0, 0, 0, 0.45);
+}
+
+/* Lightweight compositing profile for 1024x600 / 2 GB RAM car head units (e.g. Naviline ac8227l) */
+@media (orientation: landscape) and (min-width: 900px) and (max-width: 1120px) and (max-height: 640px) {
+  .backdrop-blur-sm,
+  .backdrop-blur-md,
+  .backdrop-blur-lg {
+    -webkit-backdrop-filter: none !important;
+    backdrop-filter: none !important;
+  }
+
+  .clock-3d-bezel,
+  .wing-3d-left,
+  .wing-3d-right {
+    transform: none;
+    transform-style: flat;
+  }
+
+  .clock-3d-tile {
+    transform: none;
+  }
+
+  .cockpit-svg {
+    will-change: auto;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}

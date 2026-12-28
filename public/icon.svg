@@ -1,0 +1,9 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" role="img" aria-label="Kadran Auto">
+  <rect width="512" height="512" rx="112" fill="#060709" />
+  <circle cx="256" cy="264" r="168" fill="none" stroke="#1e293b" stroke-width="26" stroke-dasharray="780 300" stroke-linecap="round" transform="rotate(138 256 264)" />
+  <circle cx="256" cy="264" r="168" fill="none" stroke="#38bdf8" stroke-width="26" stroke-dasharray="520 560" stroke-linecap="round" transform="rotate(138 256 264)" />
+  <line x1="256" y1="264" x2="366" y2="176" stroke="#f8fafc" stroke-width="20" stroke-linecap="round" />
+  <circle cx="256" cy="264" r="24" fill="#38bdf8" />
+  <circle cx="256" cy="264" r="10" fill="#060709" />
+  <rect x="196" y="348" width="120" height="16" rx="8" fill="#38bdf8" opacity="0.85" />
+</svg>
